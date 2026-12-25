@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shan M P — DevOps &amp; Cloud Operations</title>
+<meta name="description" content="Shan M P, Technical Assist Engineer at BETSOL in Bengaluru, transitioning to DevOps and Cloud Operations. Microsoft Azure, Linux, Active Directory, Okta.">
+<style>
+  :root{
+    --bg:#f4efe3;          /* beige page background, as in the app portfolio */
+    --banner:#faf6ec;      /* lighter beige banner card */
+    --card:#fbf8ef;
+    --ink:#182b20;
+    --muted:#5d6f63;
+    --green:#1e4d38;
+    --green2:#2a6b50;
+    --line:#ddd3bd;
+    --chip:#e9e2cf;
+    --serif:Georgia,'Times New Roman',Times,serif;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6}
+
+  /* Same narrow column as the app portfolio: ~760px, centred */
+  .wrap{max-width:760px;margin:0 auto;padding:28px 28px 64px}
+
+  /* ---------- Banner card ---------- */
+  .banner{
+    background:linear-gradient(115deg,var(--banner) 52%,#efe7d2 100%);
+    border-radius:26px;
+    padding:34px 44px 30px;
+    position:relative;overflow:hidden;
+    min-height:248px;
+    box-shadow:0 1px 3px rgba(60,50,20,.06);
+  }
+  .banner .art{position:absolute;right:0;top:0;height:100%;width:46%;opacity:.9;pointer-events:none}
+  .banner .mono{
+    position:absolute;right:26px;top:20px;z-index:2;
+    font-family:var(--serif);font-size:19px;color:var(--green);letter-spacing:.04em;
+  }
+  .banner .inner{position:relative;z-index:2}
+  .banner .kicker{
+    font-size:11px;font-weight:600;letter-spacing:.30em;
+    color:var(--muted);text-transform:uppercase;
+  }
+  .banner h1{
+    font-family:var(--serif);font-weight:700;
+    font-size:64px;line-height:1.08;color:var(--green);
+    margin:6px 0 4px;
+  }
+  .banner .role{
+    font-size:15px;font-weight:700;letter-spacing:.13em;
+    color:var(--green);text-transform:uppercase;
+    margin-left:172px;white-space:nowrap;
+  }
+  .banner .sub{
+    font-size:14px;color:var(--muted);
+    margin:12px 0 0 172px;padding-top:10px;
+    border-top:1px solid var(--line);
+    display:inline-block;white-space:nowrap;
+  }
+
+  /* ---------- Name / headline / meta ---------- */
+  .name{
+    font-family:var(--serif);font-weight:700;
+    font-size:64px;line-height:1.1;color:var(--ink);
+    margin:38px 0 10px;
+  }
+  .headline{font-size:21px;line-height:1.45;color:var(--muted)}
+  .meta{
+    font-size:17px;color:var(--muted);
+    margin:20px 0 26px;
+    display:flex;flex-wrap:wrap;gap:10px 34px;
+  }
+  .meta span{display:inline-flex;align-items:center;gap:9px}
+  .meta svg{flex:none;color:var(--green)}
+  .meta .edu{flex-basis:100%}
+
+  /* ---------- Buttons (same pill shape/size as the app) ---------- */
+  .btns{display:flex;flex-wrap:wrap;gap:16px}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:18px;font-weight:600;text-decoration:none;
+    padding:16px 34px;border-radius:999px;line-height:1;
+  }
+  .btn.primary{background:var(--green);color:#fff}
+  .btn.primary:hover{background:var(--green2)}
+  .btn.ghost{border:2px solid var(--green);color:var(--green);background:transparent;padding:14px 32px}
+  .btn.ghost:hover{background:var(--chip)}
+
+  /* ---------- Sections ---------- */
+  section{margin-top:52px}
+  h2{
+    font-family:var(--serif);font-weight:700;
+    font-size:40px;line-height:1.15;color:var(--green);
+    margin-bottom:18px;
+  }
+  p{font-size:19px;line-height:1.65;margin-bottom:18px}
+  .chips{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 24px}
+  .chip{
+    font-size:14px;font-weight:700;background:var(--chip);color:var(--green);
+    padding:8px 16px;border-radius:999px;
+  }
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+  .card h3{font-family:var(--serif);font-size:21px;color:var(--green);margin-bottom:8px}
+  .card p{font-size:15.5px;line-height:1.55;color:var(--muted);margin:0}
+  .badge{
+    display:inline-block;font-size:11px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:10px;
+  }
+  .badge.now{background:#dcead9;color:var(--green)}
+  .badge.work{background:var(--green);color:#fff}
+  .badge.next{background:#eee6d2;color:#8a7a4d}
+  .item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin-bottom:16px}
+  .item h3{font-family:var(--serif);font-size:23px;color:var(--green)}
+  .item .when{font-size:14.5px;color:var(--muted);margin:5px 0 12px}
+  .item ul{margin-left:20px;font-size:16.5px;line-height:1.55}
+  .item li{margin-bottom:6px}
+  .terminal{
+    background:#17251e;color:#cfe6d4;border-radius:18px;padding:24px;
+    font-family:'Courier New',Courier,monospace;font-size:15px;
+    overflow-x:auto;white-space:pre;line-height:1.7;
+  }
+  .terminal .p{color:#8fd0a4}
+  footer{
+    margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
+    font-size:14px;color:var(--muted);text-align:center;
+  }
+  footer a{color:var(--green);font-weight:700;text-decoration:none}
+
+  /* ---------- Phone width: same proportions as the screenshot ---------- */
+  @media(max-width:640px){
+    .wrap{padding:18px 20px 52px}
+    .banner{padding:24px 26px 22px;border-radius:22px;min-height:0}
+    .banner h1{font-size:42px}
+    .banner .kicker{font-size:9.5px;letter-spacing:.26em}
+    .banner .role{font-size:11.5px;letter-spacing:.10em;margin-left:92px}
+    .banner .sub{font-size:12px;margin-left:92px}
+    .banner .mono{right:18px;top:14px;font-size:15px}
+    .name{font-size:46px;margin-top:30px}
+    .headline{font-size:18.5px}
+    .meta{font-size:15.5px;gap:8px 22px}
+    .btn{font-size:16.5px;padding:14px 28px}
+    .btn.ghost{padding:12px 26px}
+    section{margin-top:42px}
+    h2{font-size:32px}
+    p{font-size:17.5px}
+    .grid{grid-template-columns:1fr}
+  }
+  @media(max-width:400px){
+    .banner .role,.banner .sub{margin-left:0;white-space:normal}
+    .banner .art{opacity:.45}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="banner">
+    <!-- Decorative cloud-diagram artwork, drawn inline so this stays one file -->
+    <svg class="art" viewBox="0 0 320 260" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+      <path d="M70 260 C60 150 120 60 230 30 L320 10 L320 260 Z" fill="#e6ddc6" opacity=".55"/>
+      <path d="M150 260 C150 170 210 90 320 60 L320 260 Z" fill="#d9e2d2" opacity=".6"/>
+      <g fill="none" stroke="#7d9b86" stroke-width="1.4" opacity=".85">
+        <path d="M120 190 L180 120 L245 150 L285 90"/>
+        <path d="M180 120 L205 60 L265 45"/>
+        <path d="M245 150 L230 205 L285 215"/>
+        <ellipse cx="232" cy="78" rx="52" ry="30"/>
+        <ellipse cx="205" cy="92" rx="34" ry="20"/>
+      </g>
+      <g fill="#1e4d38">
+        <circle cx="120" cy="190" r="3.5"/><circle cx="180" cy="120" r="3.5"/>
+        <circle cx="245" cy="150" r="3.5"/><circle cx="285" cy="90" r="3.5"/>
+        <circle cx="205" cy="60" r="3.5"/><circle cx="265" cy="45" r="3.5"/>
+        <circle cx="230" cy="205" r="3.5"/><circle cx="285" cy="215" r="3.5"/>
+      </g>
+      <g font-family="Georgia,serif" font-size="15" fill="#1e4d38" opacity=".8">
+        <text x="168" y="172">&gt;_</text>
+        <text x="128" y="228">&lt;/&gt;</text>
+      </g>
+      <rect x="262" y="176" width="30" height="30" rx="6" fill="#f4efe3" stroke="#b9c6b4"/>
+      <text x="270" y="198" font-family="Georgia,serif" font-size="17" fill="#1e4d38">A</text>
+    </svg>
+    <div class="mono">S<span style="font-style:italic">M</span></div>
+    <div class="inner">
+      <div class="kicker">Cloud &nbsp;•&nbsp; Automate &nbsp;•&nbsp; Scale</div>
+      <h1>Shan MP</h1>
+      <div class="role">DevOps &amp; Cloud Operations</div>
+      <div class="sub">Bengaluru &nbsp;•&nbsp; Microsoft Azure &nbsp;•&nbsp; Linux</div>
+    </div>
+  </header>
+
+  <h1 class="name">Shan M P</h1>
+  <p class="headline">Technical Assist Engineer @ BETSOL | DevOps &amp; Cloud Operations | Microsoft Azure | Linux | Bengaluru</p>
+
+  <div class="meta">
+    <span>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
+      Bengaluru, India
+    </span>
+    <span>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12.5" rx="2"/><path d="M9 7.5V6a3 3 0 0 1 3-3v0a3 3 0 0 1 3 3v1.5M3 13h18"/></svg>
+      BETSOL · since Sep 2026
+    </span>
+    <span class="edu">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.5V16c0 1.5 2.5 3 5.5 3s5.5-1.5 5.5-3v-4.5M21.5 9.5V15"/></svg>
+      BE Computer Science, 2025
+    </span>
+  </div>
+
+  <div class="btns">
+    <a class="btn primary" href="mailto:shanmp4321@gmail.com">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+      Email me
+    </a>
+    <a class="btn ghost" href="https://www.linkedin.com/in/shanmp111" target="_blank" rel="noopener">
+      LinkedIn
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4 11 13M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
+    </a>
+  </div>
+
+  <section>
+    <h2>About me</h2>
+    <p>I am a Technical Assist Engineer in Bengaluru. Every day I help users with Microsoft Azure, Microsoft 365, Active Directory, Okta, VPN and network problems. I solve tickets, fix Windows and hardware issues, and keep people working.</p>
+    <p>Now I am learning DevOps step by step, starting with Linux — because I love fixing problems by understanding the system, and I want to build systems that stay up on their own.</p>
+  </section>
+
+  <section>
+    <h2>DevOps Key Skills</h2>
+    <div class="chips">
+      <span class="chip">Linux</span><span class="chip">Microsoft Azure</span>
+      <span class="chip">Cloud Operations</span><span class="chip">IAM</span>
+      <span class="chip">Incident Handling</span><span class="chip">Log Analysis</span>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <span class="badge now">Learning now</span>
+        <h3>Linux</h3>
+        <p>Command line basics, file management, viewing and searching logs with tail and grep, disk and memory checks with df and free.</p>
+      </div>
+      <div class="card">
+        <span class="badge work">Using at work</span>
+        <h3>Cloud Operations</h3>
+        <p>Microsoft Azure and Microsoft 365 support — user issues, access, configuration and troubleshooting.</p>
+      </div>
+      <div class="card">
+        <span class="badge work">Using at work</span>
+        <h3>Identity &amp; Access (IAM)</h3>
+        <p>Active Directory and Okta — users, groups, access provisioning, login and MFA issues.</p>
+      </div>
+      <div class="card">
+        <span class="badge work">Using at work</span>
+        <h3>Incident &amp; Ticketing</h3>
+        <p>ManageEngine, ServiceNow and Jira — incidents within SLA, documentation and escalation.</p>
+      </div>
+      <div class="card">
+        <span class="badge work">Using at work</span>
+        <h3>Network &amp; Systems</h3>
+        <p>VPN and remote-access support, network troubleshooting, Windows and hardware support.</p>
+      </div>
+      <div class="card">
+        <span class="badge next">Next in my plan</span>
+        <h3>Git · Docker · CI/CD</h3>
+        <p>Coming next in my DevOps learning plan, with hands-on projects I will add here as I build them.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Linux I can use today</h2>
+    <div class="terminal"><span class="p">$</span> whoami
+technical-assist-engineer
+<span class="p">$</span> pwd &amp;&amp; ls
+<span class="p">$</span> df -h        # disk space
+<span class="p">$</span> free -h      # memory
+<span class="p">$</span> tail app.log # latest errors
+<span class="p">$</span> grep -in "error" app.log</div>
+  </section>
+
+  <section>
+    <h2>Experience</h2>
+    <div class="item">
+      <h3>Technical Assist Engineer — BETSOL</h3>
+      <div class="when">Sep 2026 – Present · Bengaluru</div>
+      <ul>
+        <li>Microsoft Azure and Microsoft 365 support, installation, configuration and troubleshooting</li>
+        <li>Active Directory and Okta administration — users, groups and access provisioning</li>
+        <li>VPN, remote-access and network troubleshooting for users</li>
+        <li>Incident handling in ManageEngine, ServiceNow and Jira within SLA</li>
+        <li>Remote user support, documentation and escalation</li>
+        <li>Building DevOps and Cloud Operations skills — Linux first</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="item">
+      <h3>BE in Computer Science and Engineering</h3>
+      <div class="when">ACS College of Engineering · 2025 · CGPA 7.0</div>
+    </div>
+    <div class="item">
+      <h3>Pre-University — Computer Science</h3>
+      <div class="when">Narayana Junior College, India · 2018–2020 · 70%</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <p>Open to fresher DevOps, Cloud Operations and Cloud Support roles in Bengaluru and remote India.</p>
+    <div class="btns">
+      <a class="btn primary" href="mailto:shanmp4321@gmail.com">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+        shanmp4321@gmail.com
+      </a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/shanmp111" target="_blank" rel="noopener">
+        linkedin.com/in/shanmp111
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 4h6v6M20 4 11 13M9 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-3"/></svg>
+      </a>
+    </div>
+  </section>
+
+  <footer>Shan M P · Bengaluru · <a href="https://www.linkedin.com/in/shanmp111" target="_blank" rel="noopener">LinkedIn</a></footer>
+
+</div>
+</body>
+</html>
